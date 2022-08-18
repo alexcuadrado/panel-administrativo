@@ -17,9 +17,9 @@
 
             <!-- Email Address -->
             <div>
-                <x-label for="email" :value="__('Email')" />
+                <x-label for="nombresteam" :value="__('nombresteam')" />
 
-                <x-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus />
+                <x-input id="nombresteam" class="block mt-1 w-full" type="text" name="nombresteam" :value="old('nombresteam')" required autofocus />
             </div>
 
             <!-- Password -->
