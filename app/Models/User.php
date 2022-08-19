@@ -3,10 +3,12 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Models\Owned_vehicles;
+use App\Models\User_licenses;
+use Laravel\Sanctum\HasApiTokens;
+use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Notifications\Notifiable;
-use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
 {
@@ -43,4 +45,14 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'identifier' => 'string'
     ];
+
+    public function vehicles()
+    {
+        return $this->hasMany(Owned_vehicles::class, 'owner');
+    }
+
+    public function licenses()
+    {
+        return $this->hasMany(User_licenses::class, 'owner');
+    }
 }
