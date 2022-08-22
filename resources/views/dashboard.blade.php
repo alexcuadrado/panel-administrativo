@@ -94,6 +94,23 @@
                             </div>
 
                             {{-- a
+                            _    _ ____ ____ _  _ ____ _ ____ ____
+                            |    | |    |___ |\ | |    | |__| [__
+                            |___ | |___ |___ | \| |___ | |  | ___] --}}
+                            <div class="mb-3">
+                                <p
+                                    class="mb-2 text-lg font-semibold leading-tight text-gray-800">
+                                    Licencias:</p>
+                                <ul class="ml-5 list-disc">
+                                    @foreach (auth()->user()->licenses()->get() as $license)
+                                        <li>
+                                            {{ $license->name->label }}
+                                        </li>
+                                    @endforeach
+                                </ul>
+                            </div>
+
+                            {{-- a
                             ___  ____ _  _ ____ ____ _ ____ _  _ ____ ____
                             |  \ |  | |\ | |__| |    | |  | |\ | |___ [__
                             |__/ |__| | \| |  | |___ | |__| | \| |___ ___] --}}
@@ -189,14 +206,12 @@
                         Y8b  d8 `8b  d8' 88booo. 88b  d88 88  88  88 88  V888 88   88      db   8D
                          `Y88P'  `Y88P'  Y88888P ~Y8888P' YP  YP  YP VP   V8P YP   YP      Y8888P' --}}
 
-                        {{-- a
-                        _    _ ____ ____ _  _ ____ _ ____ ____
-                        |    | |    |___ |\ | |    | |__| [__
-                        |___ | |___ |___ | \| |___ | |  | ___] --}}
-
-                        <div>
-                            {{ auth()->user()->licenses()->first()->name }}
-                        </div>
+                         <div class="text-center">
+                            <p
+                                class="mb-2 text-lg font-semibold leading-tight text-gray-800">
+                                Facturas</p>
+                            
+                         </div>
                     </div>
                 </div>
             </div>
