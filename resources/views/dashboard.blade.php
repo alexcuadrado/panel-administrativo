@@ -238,7 +238,7 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        @foreach (auth()->user()->billings as $billing)
+                                        @foreach (collect(auth()->user()->billings)->reverse() as $billing)
                                             <tr>
                                                 <td
                                                     class="border border-slate-300 px-2 text-center">
@@ -252,7 +252,6 @@
                                                     {{ $billing->amount }}</td>
                                                 <td
                                                     class="border border-slate-300 px-2 text-center">
-                                                    {{ $billing->id }}
                                                     <form method="POST"
                                                         action="{{ route('billings.destroy', $billing->id) }}"
                                                         enctype="multipart/form-data">

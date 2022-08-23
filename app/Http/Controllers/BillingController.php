@@ -83,6 +83,7 @@ class BillingController extends Controller
         $user = $billing->billReceiver;
         $user->accounts = json_decode($user->accounts);
 
+        // Restar dinero al usuario
         if ($user->accounts->bank >= $billing->amount) { //Tiene dinero en el banco para pagar
             $user->accounts->bank -= $billing->amount;
         } else if ($user->accounts->money >= $billing->amount) { //No tiene dinero en banco pero si en mano
