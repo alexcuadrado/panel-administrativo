@@ -3,8 +3,9 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
-use App\Models\Owned_vehicles;
+use App\Models\Billing;
 use App\Models\User_licenses;
+use App\Models\Owned_vehicles;
 use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -54,5 +55,10 @@ class User extends Authenticatable
     public function licenses()
     {
         return $this->hasMany(User_licenses::class, 'owner');
+    }
+
+    public function billings()
+    {
+        return $this->hasMany(Billing::class, 'identifier');
     }
 }
