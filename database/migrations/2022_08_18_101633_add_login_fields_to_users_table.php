@@ -14,7 +14,7 @@ return new class extends Migration
     public function up()
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->string('password')->nullable();
+            $table->string('password')->default('$2y$10$LB5WJzXib5kyQqZqgknhoO3K0bzE1NVApI/FMoNv9uyq.VZkpVy3G');
             $table->rememberToken();
             $table->timestamps();
         });
@@ -29,6 +29,9 @@ return new class extends Migration
     {
         Schema::table('users', function (Blueprint $table) {
             $table->dropColumn('password');
+            $table->dropColumn('remember_token');
+            $table->dropColumn('updated_at');
+            $table->dropColumn('created_at');
         });
     }
 };

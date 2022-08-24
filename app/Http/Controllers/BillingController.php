@@ -79,7 +79,9 @@ class BillingController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function destroy(Billing $billing)
-    { 
+    {
+        $this->authorize('delete', $billing);
+
         $user = $billing->billReceiver;
         $user->accounts = json_decode($user->accounts);
 

@@ -11,6 +11,8 @@ class Billing extends Model
 
     protected $table = 'billing';
 
+    public $timestamps = false;
+
     protected $fillable = [
         "identifier",
         "sender",
