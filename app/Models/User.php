@@ -61,4 +61,14 @@ class User extends Authenticatable
     {
         return $this->hasMany(Billing::class, 'identifier');
     }
+
+    public function isAdmin()
+    {
+        return $this->group == 'admin' || $this->isDev();
+    }
+
+    public function isDev()
+    {
+        return $this->group == 'dev';
+    }
 }

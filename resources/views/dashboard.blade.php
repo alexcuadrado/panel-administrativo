@@ -129,11 +129,15 @@
                                 @if (auth()->user()->StatusDonador)
                                     <ul class="ml-5 list-disc">
                                         @foreach (json_decode(auth()->user()->StatusDonador) as $donacion => $fecha)
+                                            @php
+                                                if (substr($fecha, -1) == '/') {
+                                                    $fecha = substr($fecha, 0, -1);
+                                                }
+                                            @endphp
                                             <li>
                                                 {{ $donacion }} hasta
                                                 {{ $fecha }}
                                                 @if ($fecha != 'PERMANENTE')
-                                                    -
                                                     {{ \Carbon\Carbon::createFromFormat('d/m/Y', $fecha)->diffForHumans(['parts' => 3, 'short' => 'true']) }}
                                                 @endif
                                             </li>

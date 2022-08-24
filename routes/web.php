@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\BillingController;
+use App\Http\Controllers\TypeaheadController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -21,6 +21,10 @@ Route::get('/', function () {
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth'])->name('dashboard');
+
+Route::get('/admin', function () {
+    return view('admin');
+})->middleware(['auth'])->name('admin');
 
 Route::delete('billings/{billing}', [BillingController::class, 'destroy'])->name('billings.destroy');
 
